@@ -3,14 +3,15 @@
 import { useState } from 'react'
 import { Menu, X, Package } from 'lucide-react'
 import { navLinks, site } from '@/lib/site'
+import Image from 'next/image'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
-        <a href="#top" className="flex items-center gap-3" aria-label={`${site.name} home`}>
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+        {/* <a href="#top" className="flex items-center gap-3" aria-label={`${site.name} home`}>
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Package className="h-5 w-5" aria-hidden="true" />
           </span>
@@ -20,6 +21,21 @@ export function Navbar() {
               Industrial Woven Packaging
             </span>
           </span>
+        </a> */}
+
+        <a
+          href="#top"
+          className="flex items-center gap-3"
+          aria-label={`${site.name} home`}
+        >
+          <Image
+            src="/shakti-logo.png"
+            alt={site.name}
+            width={180}
+            height={60}
+            priority
+            className="h-11 w-auto object-contain lg:h-12"
+          />
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
